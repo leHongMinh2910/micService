@@ -1,0 +1,124 @@
+services:
+  zookeeper:
+    image: confluentinc/cp-zookeeper:7.4.0
+    environment:
+      ZOOKEEPER_CLIENT_PORT: 2181
+      ZOOKEEPER_TICK_TIME: 2000
+
+  kafka:
+    image: confluentinc/cp-kafka:7.4.0
+    depends_on:
+      - zookeeper
+    ports:
+      - "9092:9092"
+    environment:
+      KAFKA_BROKER_ID: 1
+      KAFKA_ZOOKEEPER_CONNECT: zookeeper:2181
+      KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: PLAINTEXT:PLAINTEXT,PLAINTEXT_HOST:PLAINTEXT
+      KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://kafka:29092,PLAINTEXT_HOST://localhost:9092
+      KAFKA_LISTENERS: PLAINTEXT://0.0.0.0:29092,PLAINTEXT_HOST://0.0.0.0:9092
+      KAFKA_INTER_BROKER_LISTENER_NAME: PLAINTEXT
+      KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1
+
+  user-service:
+    build:
+      context: ./services/userService
+    depends_on:
+      kafka:
+        condition: service_started
+    environment:
+      TZ: Asia/Bangkok
+      JAVA_TOOL_OPTIONS: -Duser.timezone=Asia/Bangkok
+      SPRING_DATASOURCE_URL: jdbc:mysql://host.docker.internal:3306/mydb
+      SPRING_DATASOURCE_USERNAME: root
+      SPRING_DATASOURCE_PASSWORD: 123456
+    ports:
+      - "5000:5000"
+
+  ticket-service:
+    build:
+      context: ./services/ticket-service
+    depends_on:
+      kafka:
+        condition: service_started
+    environment:
+      TZ: Asia/Bangkok
+      JAVA_TOOL_OPTIONS: -Duser.timezone=Asia/Bangkok
+      SPRING_DATASOURCE_URL: jdbc:mysql://host.docker.internal:3306/ticket_db
+      SPRING_DATASOURCE_USERNAME: root
+      SPRING_DATASOURCE_PASSWORD: 123456
+      SPRING_KAFKA_BOOTSTRAP_SERVERS: kafka:29092
+    ports:
+      - "5001:5001"
+
+  order-service:
+    build:
+      context: ./services/orderService
+    depends_on:
+      kafka:
+        condition: service_started
+    environment:
+      TZ: Asia/Bangkok
+      JAVA_TOOL_OPTIONS: -Duser.timezone=Asia/Bangkok
+      SPRING_DATASOURCE_URL: jdbc:mysql://host.docker.internal:3306/order_db
+      SPRING_DATASOURCE_USERNAME: root
+      SPRING_DATASOURCE_PASSWORD: 123456
+      SPRING_KAFKA_BOOTSTRAP_SERVERS: kafka:29092
+    ports:
+      - "5002:5002"
+
+  payment-service:
+    build:
+      context: ./services/paymentservice
+    depends_on:
+      kafka:
+        condition: service_started
+    environment:
+      TZ: Asia/Bangkok
+      JAVA_TOOL_OPTIONS: -Duser.timezone=Asia/Bangkok
+      SPRING_DATASOURCE_URL: jdbc:mysql://host.docker.internal:3306/payment_db
+      SPRING_DATASOURCE_USERNAME: root
+      SPRING_DATASOURCE_PASSWORD: 123456
+      SPRING_KAFKA_BOOTSTRAP_SERVERS: kafka:29092
+    ports:
+      - "5003:5003"
+
+  notification-service:
+    build:
+      context: ./services/notificationService
+    depends_on:
+      kafka:
+        condition: service_started
+    environment:
+      TZ: Asia/Bangkok
+      JAVA_TOOL_OPTIONS: -Duser.timezone=Asia/Bangkok
+      SPRING_KAFKA_BOOTSTRAP_SERVERS: kafka:29092
+    ports:
+      - "5004:5004"
+
+  gateway:
+    build:
+      context: ./gateway
+    depends_on:
+      - user-service
+      - ticket-service
+      - order-service
+    environment:
+      TZ: Asia/Bangkok
+      JAVA_TOOL_OPTIONS: -Duser.timezone=Asia/Bangkok
+      USER_SERVICE_URL: http://user-service:5000
+      TICKET_SERVICE_URL: http://ticket-service:5001
+      ORDER_SERVICE_URL: http://order-service:5002
+      ORDER_SERVICE_WS_URL: ws://order-service:5002
+    ports:
+      - "8081:8081"
+
+  frontend:
+    build:
+      context: ./frontend
+    depends_on:
+      - gateway
+    environment:
+      TZ: Asia/Bangkok
+    ports:
+      - "3000:80"

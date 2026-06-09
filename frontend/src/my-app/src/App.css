@@ -1,0 +1,465 @@
+﻿:root {
+  --bg: #efe7d8;
+  --panel: rgba(255, 250, 242, 0.9);
+  --panel-strong: #fffdf8;
+  --ink: #1f1a15;
+  --muted: #6a6055;
+  --line: rgba(31, 26, 21, 0.08);
+  --accent: #b84f2f;
+  --accent-dark: #8d3419;
+  --gold: #d8aa57;
+  --green: #1f7a52;
+  --green-soft: #e4f4ec;
+  --red: #a13f36;
+  --red-soft: #f8e7e4;
+  --amber: #8e6420;
+  --amber-soft: #fbf1dc;
+  --shadow: 0 22px 58px rgba(64, 39, 18, 0.12);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: 'Segoe UI', 'Helvetica Neue', sans-serif;
+  background:
+    radial-gradient(circle at top left, rgba(216, 170, 87, 0.3), transparent 32%),
+    radial-gradient(circle at bottom right, rgba(184, 79, 47, 0.18), transparent 26%),
+    linear-gradient(135deg, #f8f2e7 0%, #eee1ce 48%, #e5d3bf 100%);
+  color: var(--ink);
+}
+
+button,
+input {
+  font: inherit;
+}
+
+button {
+  border: none;
+  cursor: pointer;
+}
+
+.page-shell {
+  min-height: 100vh;
+  padding: 24px;
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: minmax(280px, 0.84fr) minmax(0, 1.16fr);
+  gap: 18px;
+}
+
+.hero-panel,
+.content-panel,
+.auth-card,
+.panel-block,
+.ticket-card,
+.history-item,
+.status-card,
+.result-card,
+.countdown-banner {
+  backdrop-filter: blur(18px);
+}
+
+.hero-panel {
+  display: grid;
+  gap: 18px;
+  align-content: start;
+  padding: 28px;
+  border-radius: 28px;
+  color: #fff8ef;
+  background: linear-gradient(180deg, rgba(35, 23, 15, 0.92) 0%, rgba(81, 45, 26, 0.92) 100%);
+  box-shadow: var(--shadow);
+}
+
+.hero-copy-block {
+  display: grid;
+  gap: 12px;
+}
+
+.eyebrow,
+.card-kicker {
+  margin: 0;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  font-size: 0.72rem;
+  color: var(--gold);
+}
+
+.hero-panel h1,
+.content-panel h2,
+.content-panel h3,
+.ticket-card h4,
+.result-card h4 {
+  margin: 0;
+  font-family: Georgia, 'Times New Roman', serif;
+}
+
+.hero-panel h1 {
+  font-size: clamp(2.4rem, 4vw, 3.8rem);
+  line-height: 0.96;
+  max-width: 11ch;
+}
+
+.hero-copy {
+  margin: 0;
+  line-height: 1.7;
+  color: rgba(255, 248, 239, 0.78);
+}
+
+.content-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 20px;
+  border-radius: 28px;
+  background: rgba(255, 252, 247, 0.76);
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  box-shadow: var(--shadow);
+}
+
+.auth-card,
+.panel-block,
+.status-card,
+.result-card,
+.countdown-banner {
+  background: var(--panel);
+  border-radius: 22px;
+  border: 1px solid rgba(255, 255, 255, 0.56);
+}
+
+.auth-card,
+.panel-block {
+  padding: 20px;
+}
+
+.live-notice {
+  padding: 14px 18px;
+  background: rgba(228, 244, 236, 0.92);
+  border-color: rgba(31, 122, 82, 0.18);
+  color: var(--green);
+  font-weight: 700;
+}
+
+.auth-card {
+  max-width: 420px;
+  display: grid;
+  gap: 14px;
+}
+
+label {
+  display: grid;
+  gap: 8px;
+  color: var(--muted);
+}
+
+input {
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 13px 14px;
+  background: rgba(255, 255, 255, 0.88);
+}
+
+button {
+  border-radius: 999px;
+  padding: 12px 18px;
+  background: linear-gradient(135deg, var(--accent) 0%, var(--accent-dark) 100%);
+  color: white;
+  font-weight: 700;
+  box-shadow: 0 12px 26px rgba(184, 79, 47, 0.22);
+  transition: transform 160ms ease, opacity 160ms ease;
+}
+
+button:hover {
+  transform: translateY(-1px);
+}
+
+button:disabled {
+  opacity: 0.55;
+  transform: none;
+  cursor: not-allowed;
+}
+
+.ghost-button {
+  background: rgba(31, 26, 21, 0.06);
+  color: var(--ink);
+  box-shadow: none;
+}
+
+.toolbar,
+.section-head,
+.ticket-topline,
+.ticket-actions,
+.qr-meta,
+.history-item,
+.toolbar-actions,
+.history-side,
+.countdown-banner {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.toolbar,
+.section-head,
+.ticket-actions,
+.countdown-banner {
+  align-items: center;
+}
+
+.compact-toolbar {
+  padding: 2px 2px 8px;
+}
+
+.toolbar-actions {
+  flex-wrap: wrap;
+}
+
+.toolbar h2,
+.section-head h3 {
+  font-size: 1.4rem;
+}
+
+.ticket-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.ticket-card {
+  display: grid;
+  gap: 10px;
+  padding: 18px;
+  background: var(--panel-strong);
+  border: 1px solid rgba(31, 26, 21, 0.06);
+  border-radius: 20px;
+}
+
+.ticket-topline,
+.stock,
+.empty-state,
+.toolbar span,
+.history-item span,
+.history-item small,
+.result-card p,
+.qr-meta span,
+.countdown-banner span {
+  color: var(--muted);
+}
+
+.price {
+  margin: 0;
+  font-size: 1.75rem;
+  font-weight: 800;
+  color: var(--accent-dark);
+}
+
+.ticket-actions input {
+  width: 86px;
+}
+
+.ticket-actions button {
+  flex: 1;
+}
+
+.panel-columns {
+  display: grid;
+  grid-template-columns: minmax(290px, 0.94fr) minmax(290px, 1.06fr);
+  gap: 16px;
+}
+
+.qr-panel {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.94), rgba(252, 245, 236, 0.92));
+}
+
+.countdown-banner {
+  padding: 14px 16px;
+  margin-bottom: 14px;
+  background: rgba(255, 246, 227, 0.92);
+}
+
+.countdown-banner strong {
+  font-size: 1.2rem;
+  color: var(--accent-dark);
+}
+
+.qr-image {
+  width: 100%;
+  border-radius: 18px;
+  border: 1px solid var(--line);
+  background: white;
+}
+
+.qr-meta,
+.compact-meta {
+  margin-top: 14px;
+  flex-wrap: wrap;
+}
+
+.qr-meta > div {
+  flex: 1;
+  min-width: 120px;
+  padding: 12px;
+  background: rgba(31, 26, 21, 0.04);
+  border-radius: 14px;
+}
+
+.history-list {
+  display: grid;
+  gap: 10px;
+}
+
+.history-item {
+  align-items: center;
+  padding: 14px 16px;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.78);
+  border: 1px solid rgba(31, 26, 21, 0.06);
+}
+
+.history-item--button {
+  width: 100%;
+  text-align: left;
+}
+
+.history-item--completed {
+  border-color: rgba(31, 122, 82, 0.18);
+}
+
+.history-item--failed {
+  border-color: rgba(161, 63, 54, 0.18);
+}
+
+.status-card,
+.result-card {
+  padding: 16px 18px;
+}
+
+.status-label {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  color: rgba(255, 248, 239, 0.58);
+}
+
+.compact-status {
+  background: rgba(255, 248, 239, 0.09);
+}
+
+.legend-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.legend-grid > div {
+  padding: 14px;
+  border-radius: 18px;
+  background: rgba(255, 248, 239, 0.08);
+  border: 1px solid rgba(255, 248, 239, 0.08);
+}
+
+.legend-value {
+  display: block;
+  font-size: 1.35rem;
+  font-weight: 700;
+}
+
+.legend-label {
+  color: rgba(255, 248, 239, 0.7);
+}
+
+.status-pill,
+.result-tag {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 76px;
+  padding: 7px 11px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  background: rgba(31, 26, 21, 0.08);
+  color: var(--ink);
+}
+
+.status-pill--pending,
+.status-pill--neutral {
+  background: rgba(142, 100, 32, 0.12);
+  color: var(--amber);
+}
+
+.status-pill--completed,
+.result-card--success .result-tag {
+  background: var(--green-soft);
+  color: var(--green);
+}
+
+.status-pill--failed,
+.result-card--failed .result-tag {
+  background: var(--red-soft);
+  color: var(--red);
+}
+
+.result-card--expired .result-tag {
+  background: var(--amber-soft);
+  color: var(--amber);
+}
+
+.result-card--success {
+  background: rgba(228, 244, 236, 0.86);
+}
+
+.result-card--failed {
+  background: rgba(248, 231, 228, 0.88);
+}
+
+.result-card--expired {
+  background: rgba(251, 241, 220, 0.9);
+}
+
+.history-side {
+  align-items: flex-end;
+  flex-direction: column;
+}
+
+@media (max-width: 1120px) {
+  .layout,
+  .panel-columns,
+  .ticket-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 720px) {
+  .page-shell {
+    padding: 14px;
+  }
+
+  .hero-panel,
+  .content-panel,
+  .auth-card,
+  .panel-block {
+    padding: 18px;
+    border-radius: 22px;
+  }
+
+  .toolbar,
+  .section-head,
+  .ticket-actions,
+  .history-item,
+  .countdown-banner {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .toolbar-actions,
+  .legend-grid {
+    grid-template-columns: 1fr;
+  }
+}

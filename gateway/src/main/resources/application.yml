@@ -1,0 +1,37 @@
+server:
+  port: 8081
+
+spring:
+  cloud:
+    gateway:
+      globalcors:
+        cors-configurations:
+          '[/**]':
+            allowedOriginPatterns: "*"
+            allowedMethods:
+              - GET
+              - POST
+              - PUT
+              - DELETE
+              - OPTIONS
+            allowedHeaders: "*"
+      routes:
+        - id: user-service
+          uri: ${USER_SERVICE_URL:http://localhost:5000}
+          predicates:
+            - Path=/auth/**
+
+        - id: ticket-service
+          uri: ${TICKET_SERVICE_URL:http://localhost:5001}
+          predicates:
+            - Path=/ticket/**,/order/**
+
+        - id: order-service-http
+          uri: ${ORDER_SERVICE_URL:http://localhost:5002}
+          predicates:
+            - Path=/api/orders/**,/ws-orders/**
+
+        - id: order-service-ws
+          uri: ${ORDER_SERVICE_WS_URL:ws://localhost:5002}
+          predicates:
+            - Path=/ws-orders-native,/ws-orders-native/**
